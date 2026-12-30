@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="本機檢視台灣電子發票消費 CSV" />
+    <title>發票月報｜CSV 消費分析</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">發</span><span>發票月報</span></div>
+        <div class="privacy"><span class="dot"></span>資料只在本機處理</div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PERSONAL FINANCE / E-INVOICE</p>
+          <h1>把每月消費，<br /><em>看得更清楚。</em></h1>
+          <p class="lede">載入財政部電子發票平台匯出的 CSV，快速整理本月總額、店家與每張發票明細。</p>
+        </div>
+        <div class="upload-card" id="dropzone">
+          <div class="upload-icon">↑</div>
+          <div><strong>拖曳 CSV 到這裡</strong><span>或選擇檔案開始分析</span></div>
+          <button class="button primary" id="choose-file">選擇 CSV 檔案</button>
+          <input id="file-input" type="file" accept=".csv,text/csv" hidden />
+        </div>
+      </section>
+
+      <section class="sample-note">
+        <span class="info-icon">i</span>
+        沒有檔案也可以先試用：<button id="sample-button" class="text-button">載入範例資料</button>
+        <span class="note-separator">·</span>
+        <a href="sample-invoices.csv" download>下載範例 CSV</a>
+      </section>
+
+      <section id="dashboard" class="dashboard hidden">
+        <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2 id="report-title">消費總覽</h2></div><span id="file-label" class="file-label"></span></div>
+        <div class="stats">
+          <article class="stat-card accent"><span class="stat-label">總消費金額</span><strong id="total-amount">NT$ 0</strong><small id="total-count">0 筆發票</small></article>
+          <article class="stat-card"><span class="stat-label">平均每張</span><strong id="average-amount">NT$ 0</strong><small>含發票總額</small></article>
+          <article class="stat-card"><span class="stat-label">消費店家</span><strong id="merchant-count">0</strong><small>家不同店家</small></article>
+          <article class="stat-card"><span class="stat-label">最高單筆</span><strong id="highest-amount">NT$ 0</strong><small id="highest-merchant">—</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><h3>發票清單</h3><p id="result-count">0 筆結果</p></div><button id="reset-button" class="button ghost">重新載入</button></div>
+            <div class="filters"><label class="search"><span>⌕</span><input id="search-input" type="search" placeholder="搜尋店家、發票號碼或品項" /></label><select id="month-filter"><option value="all">所有月份</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>日期</th><th>店家</th><th>發票號碼</th><th>品項</th><th class="align-right">金額</th><th></th></tr></thead><tbody id="invoice-body"></tbody></table><div id="empty-state" class="empty hidden">找不到符合條件的發票</div></div>
+          </section>
+          <aside class="panel guide"><div class="panel-heading"><div><h3>CSV 格式提示</h3><p>支援逗號 CSV 與 M/D 主檔明細格式</p></div></div><div class="field-list"><div><b>M：發票主資料</b><span>載具、日期、商店、發票號碼、總金額</span></div><div><b>D：發票明細</b><span>發票號碼、小計、品項名稱</span></div><div><b>一般 CSV 欄位</b><span>日期、店家、發票號碼、金額、品項</span></div></div><div class="source-box"><b>格式依據</b><p>支援電子發票平台匯出的 M/D 主檔與明細資料；同一張發票會依發票號碼自動合併商品明細。</p><a href="https://www.einvoice.nat.gov.tw/" target="_blank" rel="noreferrer">前往電子發票整合服務平台 ↗</a></div></aside>
+        </div>
+      </section>
+
+      <footer>電子發票月報 <span>·</span> 本工具不會上傳或保存你的檔案</footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
